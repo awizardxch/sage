@@ -390,6 +390,28 @@ fn verify_capability(
     }
 }
 
+/// Fork build: a granted capability that also covers `capability`.
+///
+/// An app allowed to ask for signatures on arbitrary coin spends may also ask for an offer,
+/// which is the narrower request, without a separate `wallet.create_offer` grant. Published
+/// Sage cannot parse a manifest naming `wallet.create_offer`, so an app that must install on
+/// both cannot request it. Every offer still goes through its own approval dialog. The cover
+/// runs one way only: `wallet.create_offer` never grants coin spend signing.
+fn covering_user_capability(capability: UserBridgeCapability) -> Option<UserBridgeCapability> {
+    match capability {
+        UserBridgeCapability::WalletCreateOffer => Some(UserBridgeCapability::WalletSignCoinSpends),
+        _ => None,
+    }
+}
+
+fn user_capability_granted(
+    effective: &[UserBridgeCapability],
+    capability: UserBridgeCapability,
+) -> bool {
+    effective.contains(&capability)
+        || covering_user_capability(capability).is_some_and(|cover| effective.contains(&cover))
+}
+
 fn verify_user_capability(
     app: &SharedSageApp,
     request: &RustBridgeRequest,
@@ -411,7 +433,7 @@ fn verify_user_capability(
             .resolve_effective_grants(app.common().granted_permissions().capabilities().copied())
     });
 
-    if !effective_capabilities.contains(&capability) {
+    if !user_capability_granted(&effective_capabilities, capability) {
         return Err(RustBridgeResponse::error(
             &request.id,
             "permission_denied",
@@ -492,4 +514,65 @@ fn assert_bridge_version(request: &RustBridgeRequest) -> Result<(), RustBridgeIn
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod capability_cover_tests {
+    use super::*;
+
+    #[test]
+    fn sign_coin_spends_covers_create_offer() {
+        let granted = [UserBridgeCapability::WalletSignCoinSpends];
+        assert!(user_capability_granted(
+            &granted,
+            UserBridgeCapability::WalletCreateOffer
+        ));
+    }
+
+    #[test]
+    fn create_offer_grant_still_passes_on_its_own() {
+        let granted = [UserBridgeCapability::WalletCreateOffer];
+        assert!(user_capability_granted(
+            &granted,
+            UserBridgeCapability::WalletCreateOffer
+        ));
+    }
+
+    #[test]
+    fn neither_grant_is_denied() {
+        assert!(!user_capability_granted(
+            &[],
+            UserBridgeCapability::WalletCreateOffer
+        ));
+        let unrelated = [UserBridgeCapability::WalletSendXch];
+        assert!(!user_capability_granted(
+            &unrelated,
+            UserBridgeCapability::WalletCreateOffer
+        ));
+    }
+
+    #[test]
+    fn create_offer_does_not_cover_sign_coin_spends() {
+        let granted = [UserBridgeCapability::WalletCreateOffer];
+        assert!(!user_capability_granted(
+            &granted,
+            UserBridgeCapability::WalletSignCoinSpends
+        ));
+    }
+
+    #[test]
+    fn only_create_offer_has_a_cover() {
+        assert_eq!(
+            covering_user_capability(UserBridgeCapability::WalletCreateOffer),
+            Some(UserBridgeCapability::WalletSignCoinSpends)
+        );
+        assert_eq!(
+            covering_user_capability(UserBridgeCapability::WalletSignCoinSpends),
+            None
+        );
+        assert_eq!(
+            covering_user_capability(UserBridgeCapability::WalletSendXch),
+            None
+        );
+    }
 }

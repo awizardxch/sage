@@ -6,6 +6,7 @@ categories = ["cryptography::cryptocurrencies"]
 [workspace]
 members = ["src-tauri", "crates/*", "crates/sage-api/macro", "tauri-plugin-sage"]
 resolver = "2"
+exclude = ["vendor"]
 
 [workspace.lints.rust]
 rust_2018_idioms = { level = "deny", priority = -1 }
@@ -158,6 +159,8 @@ tower = "0.5.3"
 debug = "line-tables-only"
 
 [patch.crates-io]
+# tao 0.34.5 with the Windows event loop runner behind an Arc (vendor/tao, see runner.rs).
+tao = { path = "vendor/tao" }
 tauri-runtime = { git = "https://github.com/Rigidity/tauri.git", rev = "8b205bb844bd56b4ee027905d1b068553d867ebe" }
 tauri-runtime-wry = { git = "https://github.com/Rigidity/tauri.git", rev = "8b205bb844bd56b4ee027905d1b068553d867ebe" }
 tauri-utils = { git = "https://github.com/Rigidity/tauri.git", rev = "8b205bb844bd56b4ee027905d1b068553d867ebe" }

@@ -53,6 +53,14 @@ while the sandbox is running.
   bridge, forwards sync events to the app, and gives the plugins the UI uses browser stand-ins. Vite
   only injects it in sandbox mode, so it never ships in a build.
 
+## Content Security Policy
+
+Vite serves the UI with the main window's CSP from `src-tauri/tauri.conf.json`, so anything the
+CSP would block in a release build is blocked here too, and shows up as a CSP error in the browser
+console. Two additions let Vite's dev server work: inline scripts (React Refresh) and `ws:` (HMR).
+`tauri dev` doesn't apply the CSP at all, so the sandbox is where to catch a change that needs a new
+source, such as an image host over a new scheme or a new kind of connection.
+
 ## Two wallets
 
 The host name picks the wallet: `alice.localhost` is alice and `bob.localhost` is bob. Browsers
@@ -127,7 +135,10 @@ The UI keeps fee rates for up to a minute, so reload the page to see a change at
 - Mini-apps. They run in native webviews, so the Apps page lists nothing and can't start an app.
   The app logs "Failed to refresh sandbox state" to the console on each load because of this.
 - Native features: file dialogs, biometrics, NFC, QR scanning, the share sheet, and window controls.
-- The RPC server settings, since starting it would bind the real RPC port.
+- The RPC server's "Run on startup" setting. Start and Stop do run the real server, on the port set
+  in the settings (9257 by default, the same as the desktop app), with the sandbox wallet's own
+  certificate, so `sage-cli` and Sage's apps can't use it. Pick a port that's in use to check how
+  the settings show a server that fails to start.
 - CAT names from the token registry, NFT metadata and images from their URIs, and block timestamps.
   The backends run in Sage's test mode, which turns these background lookups off.
 - Mempool states. The simulator confirms transactions immediately, so a pending transaction never

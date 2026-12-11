@@ -3,7 +3,9 @@ mod fees;
 mod keys;
 mod locking;
 mod recipients;
+mod rpc_server;
 mod spend_lock;
+mod wallet_connect;
 mod wallets;
 mod watch_wallets;
 
@@ -43,11 +45,11 @@ use sage_api::{
     CoinSortMode, CoinSpendJson, CreateDid, CreateTransaction, GetAreCoinsSpendable, GetCats,
     GetCoins, GetCoinsByIds, GetDids, GetHandle, GetHandles, GetNft, GetNftMetadataUpdater,
     GetNftThumbnail, GetOffer, GetOffers, GetPeers, GetPendingTransactions, GetSyncStatus,
-    GetVersion, GetWallet, HandleFilterMode, HandleStatus, HandleVerification, Id as ApiId,
-    ImportOffer, ImportWallet, IssueCat, Login, LookupAddressHandles, MakeOffer, NewNftUri,
-    NftUpdaterKind, NftUriKind, OfferAmount, OfferAsset, OfferRecordStatus, ResolveHandle, SendXch,
-    SignCoinSpends, TakeOffer, UpdateNftAction, ViewCoinSpends, ViewOffer,
-    wallet_connect::FilterUnlockedCoins,
+    GetToken, GetVersion, GetWallet, HandleFilterMode, HandleStatus, HandleVerification,
+    Id as ApiId, ImportOffer, ImportWallet, IssueCat, Login, LookupAddressHandles, MakeOffer,
+    NewNftUri, NftUpdaterKind, NftUriKind, OfferAmount, OfferAsset, OfferRecordStatus,
+    ResolveHandle, SendXch, SignCoinSpends, TakeOffer, UpdateCat, UpdateNftAction, ViewCoinSpends,
+    ViewOffer, wallet_connect::FilterUnlockedCoins,
 };
 use sage_api_macro::impl_endpoints;
 use sage_database::{OfferStatus, ResizedImageKind, XchandleRow, XchandleStatus};
@@ -2217,4 +2219,148 @@ async fn test_nft_metadata_updater_of_unspent_singleton() -> Result<()> {
     assert_eq!(updater.name, None);
 
     Ok(())
+}
+
+/// NFTs, DIDs and options share the assets table with tokens, but a token lookup or a CAT
+/// update mustn't treat them as tokens.
+#[tokio::test]
+async fn test_token_endpoints_ignore_other_assets() -> Result<()> {
+    let mut app = TestApp::new().await?;
+
+    let fingerprint = app.setup_bls(1000).await?;
+    app.login(Login { fingerprint }).await?;
+    app.wait_for_coins().await;
+
+    app.create_did(CreateDid {
+        name: "Alice".to_string(),
+        fee: Amount::u64(0),
+        auto_submit: true,
+        fee_per_cost: None,
+    })
+    .await?;
+    app.wait_for_coins().await;
+
+    let did_id = app.get_dids(GetDids {}).await?.dids[0].launcher_id.clone();
+    let did_id = hex::encode(Address::decode(&did_id)?.puzzle_hash);
+
+    let token = app
+        .get_token(GetToken {
+            asset_id: Some(did_id.clone()),
+        })
+        .await?
+        .token;
+    assert!(token.is_none(), "a DID isn't a token: {token:?}");
+
+    let mut record = app
+        .get_token(GetToken { asset_id: None })
+        .await?
+        .token
+        .expect("XCH should be a token");
+    record.asset_id = Some(did_id);
+    record.name = Some("Renamed".to_string());
+    assert!(
+        app.update_cat(UpdateCat { record }).await.is_err(),
+        "a DID can't be updated as a CAT"
+    );
+    assert_eq!(
+        app.get_dids(GetDids {}).await?.dids[0].name.as_deref(),
+        Some("Alice")
+    );
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn test_records_describe_assets_and_pending_spends() -> Result<()> {
+    let mut app = TestApp::new().await?;
+
+    let fingerprint = app.setup_bls(1000).await?;
+    app.login(Login { fingerprint }).await?;
+    app.wait_for_coins().await;
+
+    let nft_id = mint_mutable_nft(&mut app).await?;
+
+    let nft = app
+        .get_nft(GetNft {
+            nft_id: nft_id.clone(),
+        })
+        .await?
+        .nft
+        .expect("missing nft");
+    assert_eq!(nft.display_name.as_deref(), Some("@alice"));
+    assert_eq!(nft.transaction_id, None);
+    assert_eq!(nft.offer_id, None);
+
+    let did = app.get_dids(GetDids {}).await?.dids.remove(0);
+    assert_eq!(did.offer_id, None);
+
+    // Coins looked up by id can be of any asset, so each one says which.
+    let coins = app
+        .get_coins_by_ids(GetCoinsByIds {
+            coin_ids: vec![nft.coin_id.clone(), did.coin_id.clone()],
+        })
+        .await?
+        .coins;
+    let nft_coin = coins
+        .iter()
+        .find(|coin| coin.coin_id == nft.coin_id)
+        .expect("missing nft coin");
+    assert_eq!(nft_coin.asset_id.as_deref(), Some(nft_id.as_str()));
+    let did_coin = coins
+        .iter()
+        .find(|coin| coin.coin_id == did.coin_id)
+        .expect("missing did coin");
+    assert_eq!(did_coin.asset_id.as_deref(), Some(did.launcher_id.as_str()));
+
+    // The full puzzle hash includes the singleton layers, so it isn't the address.
+    let coin = Coin::new(
+        hex_bytes32(&nft_coin.parent_coin_id)?,
+        hex_bytes32(&nft_coin.puzzle_hash)?,
+        nft_coin.amount.to_u64().expect("amount should fit"),
+    );
+    assert_eq!(hex::encode(coin.coin_id()), nft.coin_id);
+    assert_ne!(
+        hex_bytes32(&nft_coin.puzzle_hash)?,
+        Address::decode(&nft_coin.address)?.puzzle_hash
+    );
+
+    let xch_coin = app
+        .get_coins(GetCoins {
+            asset_id: None,
+            offset: 0,
+            limit: 1,
+            sort_mode: CoinSortMode::default(),
+            filter_mode: CoinFilterMode::default(),
+            ascending: false,
+        })
+        .await?
+        .coins
+        .remove(0);
+    assert_eq!(xch_coin.asset_id, None);
+
+    // A transaction that spends the NFT shows on its record. It's recorded directly, since
+    // the transaction queue waits before submitting it.
+    let transaction_id = Bytes32::new([7; 32]);
+    {
+        let wallet = app.sage.read().await.wallet()?;
+        let mut tx = wallet.db.tx().await?;
+        tx.insert_mempool_item(transaction_id, Signature::default(), 0)
+            .await?;
+        tx.insert_mempool_coin(transaction_id, hex_bytes32(&nft.coin_id)?, true, false)
+            .await?;
+        tx.commit().await?;
+    }
+
+    let nft = app
+        .get_nft(GetNft { nft_id })
+        .await?
+        .nft
+        .expect("missing nft");
+    assert_eq!(nft.transaction_id, Some(hex::encode(transaction_id)));
+
+    Ok(())
+}
+
+fn hex_bytes32(value: &str) -> Result<Bytes32> {
+    Ok(Bytes32::try_from(hex::decode(value)?.as_slice())?)
 }

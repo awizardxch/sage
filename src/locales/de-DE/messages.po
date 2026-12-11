@@ -247,7 +247,7 @@ msgstr ""
 #~ msgid "{selectedCoinCount} {selectedCoinLabel} selected ({selectedCoinsTotal} {0})"
 #~ msgstr ""
 
-#: src/components/OwnedCoinsCard.tsx:526
+#: src/components/OwnedCoinsCard.tsx:529
 msgid "{selectedCoinCount} {selectedCoinLabel} selected ({selectedCoinsTotal} {ticker})"
 msgstr ""
 
@@ -698,11 +698,11 @@ msgstr ""
 msgid "Application"
 msgstr ""
 
-#: src/contexts/WalletConnectContext.tsx:1164
+#: src/contexts/WalletConnectContext.tsx:1159
 msgid "Approve"
 msgstr ""
 
-#: src/contexts/WalletConnectContext.tsx:1154
+#: src/contexts/WalletConnectContext.tsx:1149
 msgid "Approving"
 msgstr ""
 
@@ -825,7 +825,7 @@ msgstr ""
 #~ msgid "Auto Combine {0}"
 #~ msgstr ""
 
-#: src/components/OwnedCoinsCard.tsx:656
+#: src/components/OwnedCoinsCard.tsx:661
 msgid "Auto Combine {ticker}"
 msgstr ""
 
@@ -856,7 +856,7 @@ msgstr ""
 #~ msgid "Automatically generate new addresses as needed"
 #~ msgstr ""
 
-#: src/pages/settings/ConnectionSettings.tsx:184
+#: src/pages/settings/ConnectionSettings.tsx:182
 msgid "Automatically start the RPC server when the app launches"
 msgstr ""
 
@@ -1024,9 +1024,9 @@ msgstr ""
 #: src/components/OfferRowCard.tsx:100
 #: src/components/OptionCard.tsx:103
 #: src/components/OptionColumns.tsx:209
-#: src/components/OwnedCoinsCard.tsx:573
-#: src/components/OwnedCoinsCard.tsx:641
-#: src/components/OwnedCoinsCard.tsx:724
+#: src/components/OwnedCoinsCard.tsx:576
+#: src/components/OwnedCoinsCard.tsx:646
+#: src/components/OwnedCoinsCard.tsx:729
 #: src/components/ThemeCard.tsx:216
 #: src/components/TokenCard.tsx:299
 #: src/components/TransferDialog.tsx:154
@@ -1275,7 +1275,7 @@ msgstr ""
 
 #: src/components/ClawbackCoinsCard.tsx:401
 #: src/components/MultiSelectActionBar.tsx:91
-#: src/components/OwnedCoinsCard.tsx:522
+#: src/components/OwnedCoinsCard.tsx:525
 msgid "Clear Selection"
 msgstr ""
 
@@ -1294,7 +1294,7 @@ msgstr ""
 
 #: src/components/ClawbackCoinsCard.tsx:325
 #: src/components/CoinList.tsx:628
-#: src/components/OwnedCoinsCard.tsx:443
+#: src/components/OwnedCoinsCard.tsx:446
 msgid "coin"
 msgstr ""
 
@@ -1325,7 +1325,7 @@ msgstr ""
 
 #: src/components/ClawbackCoinsCard.tsx:325
 #: src/components/CoinList.tsx:629
-#: src/components/OwnedCoinsCard.tsx:443
+#: src/components/OwnedCoinsCard.tsx:446
 msgid "coins"
 msgstr ""
 
@@ -1412,9 +1412,9 @@ msgstr ""
 msgid "Colors"
 msgstr ""
 
-#: src/components/OwnedCoinsCard.tsx:512
-#: src/components/OwnedCoinsCard.tsx:576
-#: src/components/OwnedCoinsCard.tsx:727
+#: src/components/OwnedCoinsCard.tsx:515
+#: src/components/OwnedCoinsCard.tsx:579
+#: src/components/OwnedCoinsCard.tsx:732
 msgid "Combine"
 msgstr "Zusammenfügen"
 
@@ -1422,7 +1422,7 @@ msgstr "Zusammenfügen"
 #~ msgid "Combine {0}"
 #~ msgstr ""
 
-#: src/components/OwnedCoinsCard.tsx:539
+#: src/components/OwnedCoinsCard.tsx:542
 msgid "Combine {ticker}"
 msgstr "{ticker} zusammenfügen"
 
@@ -1431,8 +1431,8 @@ msgstr "{ticker} zusammenfügen"
 msgid "Combine Coins"
 msgstr ""
 
-#: src/components/OwnedCoinsCard.tsx:302
-#: src/components/OwnedCoinsCard.tsx:425
+#: src/components/OwnedCoinsCard.tsx:305
+#: src/components/OwnedCoinsCard.tsx:428
 msgid "Combine Details"
 msgstr ""
 
@@ -2127,7 +2127,7 @@ msgstr ""
 
 #: src/components/contacts/ContactsView.tsx:536
 #: src/components/TokenCard.tsx:180
-#: src/contexts/WalletConnectContext.tsx:476
+#: src/contexts/WalletConnectContext.tsx:471
 msgid "Edit"
 msgstr "Bearbeiten"
 
@@ -2572,8 +2572,8 @@ msgstr ""
 
 #: src/components/AdvancedTransactionSummary.tsx:115
 #: src/components/ConfirmationDialog.tsx:478
-#: src/contexts/WalletConnectContext.tsx:456
-#: src/contexts/WalletConnectContext.tsx:496
+#: src/contexts/WalletConnectContext.tsx:451
+#: src/contexts/WalletConnectContext.tsx:491
 msgid "Fee"
 msgstr "Gebühr"
 
@@ -3235,7 +3235,7 @@ msgstr ""
 msgid "Loading NFT details..."
 msgstr ""
 
-#: src/contexts/WalletConnectContext.tsx:649
+#: src/contexts/WalletConnectContext.tsx:644
 msgid "Loading offer details..."
 msgstr ""
 
@@ -3361,11 +3361,11 @@ msgstr ""
 msgid "Marketplaces"
 msgstr ""
 
-#: src/components/OwnedCoinsCard.tsx:706
+#: src/components/OwnedCoinsCard.tsx:711
 msgid "Maximum Coin Amount"
 msgstr ""
 
-#: src/components/OwnedCoinsCard.tsx:691
+#: src/components/OwnedCoinsCard.tsx:696
 msgid "Maximum Number of Coins"
 msgstr ""
 
@@ -3541,7 +3541,7 @@ msgstr ""
 #: src/components/OptionColumns.tsx:37
 #: src/components/TokenCard.tsx:254
 #: src/components/TokenColumns.tsx:59
-#: src/contexts/WalletConnectContext.tsx:924
+#: src/contexts/WalletConnectContext.tsx:919
 #: src/pages/CreateProfile.tsx:68
 #: src/pages/DidList.tsx:357
 #: src/pages/IssueToken.tsx:84
@@ -3603,9 +3603,9 @@ msgstr ""
 #: src/components/dialogs/CancelOfferDialog.tsx:68
 #: src/components/FeeOnlyDialog.tsx:76
 #: src/components/NftCard.tsx:699
-#: src/components/OwnedCoinsCard.tsx:558
-#: src/components/OwnedCoinsCard.tsx:626
-#: src/components/OwnedCoinsCard.tsx:676
+#: src/components/OwnedCoinsCard.tsx:561
+#: src/components/OwnedCoinsCard.tsx:631
+#: src/components/OwnedCoinsCard.tsx:681
 #: src/components/TransferDialog.tsx:139
 #: src/pages/CreateProfile.tsx:85
 #: src/pages/IssueToken.tsx:146
@@ -3950,7 +3950,7 @@ msgid "Not verified yet"
 msgstr ""
 
 #: src/components/contacts/ContactDialog.tsx:227
-#: src/contexts/WalletConnectContext.tsx:944
+#: src/contexts/WalletConnectContext.tsx:939
 #: src/pages/Transactions.tsx:179
 msgid "Note"
 msgstr "Notiz"
@@ -4241,7 +4241,7 @@ msgid "Outline"
 msgstr ""
 
 #: src/components/confirmations/TokenConfirmation.tsx:307
-#: src/components/OwnedCoinsCard.tsx:605
+#: src/components/OwnedCoinsCard.tsx:608
 msgid "Output Count"
 msgstr "Output Anzahl"
 
@@ -4265,7 +4265,7 @@ msgstr ""
 msgid "Owned"
 msgstr ""
 
-#: src/components/OwnedCoinsCard.tsx:461
+#: src/components/OwnedCoinsCard.tsx:464
 msgid "Owned Coins"
 msgstr ""
 
@@ -4449,7 +4449,7 @@ msgid "Please wait while your offers are being uploaded..."
 msgstr ""
 
 #: src/pages/PeerList.tsx:143
-#: src/pages/settings/ConnectionSettings.tsx:231
+#: src/pages/settings/ConnectionSettings.tsx:229
 msgid "Port"
 msgstr "Port"
 
@@ -4652,7 +4652,7 @@ msgstr "Erhaltet"
 #~ msgid "Recent"
 #~ msgstr ""
 
-#: src/contexts/WalletConnectContext.tsx:932
+#: src/contexts/WalletConnectContext.tsx:927
 msgid "Recipient"
 msgstr ""
 
@@ -4760,7 +4760,7 @@ msgstr ""
 msgid "Require biometrics for sensitive actions"
 msgstr ""
 
-#: src/contexts/WalletConnectContext.tsx:518
+#: src/contexts/WalletConnectContext.tsx:513
 #: src/pages/settings/AppearanceSettings.tsx:40
 msgid "Reset"
 msgstr ""
@@ -4884,15 +4884,15 @@ msgstr "Royalty Prozent"
 msgid "royalty to"
 msgstr "royalty zu"
 
-#: src/pages/settings/ConnectionSettings.tsx:159
+#: src/pages/settings/ConnectionSettings.tsx:154
 msgid "RPC Server"
 msgstr ""
 
-#: src/pages/settings/ConnectionSettings.tsx:183
+#: src/pages/settings/ConnectionSettings.tsx:181
 msgid "Run on startup"
 msgstr ""
 
-#: src/pages/settings/ConnectionSettings.tsx:169
+#: src/pages/settings/ConnectionSettings.tsx:164
 msgid "Running"
 msgstr ""
 
@@ -5608,8 +5608,8 @@ msgstr "Ausgegeben"
 msgid "Spent Coins"
 msgstr "Ausgegebene Coins"
 
-#: src/components/OwnedCoinsCard.tsx:493
-#: src/components/OwnedCoinsCard.tsx:644
+#: src/components/OwnedCoinsCard.tsx:496
+#: src/components/OwnedCoinsCard.tsx:649
 msgid "Split"
 msgstr "Splitten"
 
@@ -5617,7 +5617,7 @@ msgstr "Splitten"
 #~ msgid "Split {0}"
 #~ msgstr ""
 
-#: src/components/OwnedCoinsCard.tsx:588
+#: src/components/OwnedCoinsCard.tsx:591
 msgid "Split {ticker}"
 msgstr "{ticker} splitten"
 
@@ -5638,7 +5638,7 @@ msgstr ""
 msgid "Split coins to the exact amounts before making an offer, so the rest of your balance stays spendable. This can still be changed for each offer."
 msgstr ""
 
-#: src/components/OwnedCoinsCard.tsx:356
+#: src/components/OwnedCoinsCard.tsx:359
 msgid "Split Details"
 msgstr ""
 
@@ -5660,7 +5660,7 @@ msgstr ""
 msgid "Standard"
 msgstr ""
 
-#: src/pages/settings/ConnectionSettings.tsx:177
+#: src/pages/settings/ConnectionSettings.tsx:172
 msgid "Start"
 msgstr ""
 
@@ -5680,7 +5680,7 @@ msgstr ""
 msgid "Status: {offerStatus}"
 msgstr ""
 
-#: src/pages/settings/ConnectionSettings.tsx:177
+#: src/pages/settings/ConnectionSettings.tsx:172
 msgid "Stop"
 msgstr ""
 
@@ -5692,7 +5692,7 @@ msgstr ""
 msgid "Stop watching this address"
 msgstr ""
 
-#: src/pages/settings/ConnectionSettings.tsx:169
+#: src/pages/settings/ConnectionSettings.tsx:164
 msgid "Stopped"
 msgstr ""
 
@@ -5730,7 +5730,7 @@ msgstr ""
 msgid "Submitting"
 msgstr "Wird gesendet"
 
-#: src/contexts/WalletConnectContext.tsx:458
+#: src/contexts/WalletConnectContext.tsx:453
 msgid "suggested by dApp"
 msgstr ""
 
@@ -5752,7 +5752,7 @@ msgstr ""
 #~ msgid "Swap"
 #~ msgstr ""
 
-#: src/components/OwnedCoinsCard.tsx:510
+#: src/components/OwnedCoinsCard.tsx:513
 msgid "Sweep"
 msgstr ""
 
@@ -5976,23 +5976,23 @@ msgstr ""
 msgid "The owner of this NFT can change or replace all of its metadata, including its name and image, at any time."
 msgstr ""
 
-#: src/pages/settings/ConnectionSettings.tsx:248
+#: src/pages/settings/ConnectionSettings.tsx:246
 msgid "The port must be between 1 and 65535"
 msgstr ""
 
-#: src/pages/settings/ConnectionSettings.tsx:232
+#: src/pages/settings/ConnectionSettings.tsx:230
 msgid "The port the RPC server listens on. A change applies the next time the server starts."
 msgstr ""
 
-#: src/contexts/WalletConnectContext.tsx:914
+#: src/contexts/WalletConnectContext.tsx:909
 msgid "The site chose this name. Only save it if you know this recipient belongs to who the name says, since the contact will be offered when you pick a recipient."
 msgstr ""
 
-#: src/contexts/WalletConnectContext.tsx:889
+#: src/contexts/WalletConnectContext.tsx:884
 msgid "The site wants to read the contacts in your address book matching <0>{search}</0>, including their names, notes, addresses and handles. Your address book is shared by all of your wallets on this network."
 msgstr ""
 
-#: src/contexts/WalletConnectContext.tsx:896
+#: src/contexts/WalletConnectContext.tsx:891
 msgid "The site wants to read the contacts in your address book, including their names, notes, addresses and handles. Your address book is shared by all of your wallets on this network."
 msgstr ""
 
@@ -6219,7 +6219,7 @@ msgstr ""
 msgid "This offer contains mutable NFTs"
 msgstr ""
 
-#: src/contexts/WalletConnectContext.tsx:752
+#: src/contexts/WalletConnectContext.tsx:747
 msgid "This only deletes the offer from your wallet. It stays valid, so anyone who already has it can still take it, and you will not be able to cancel it on-chain unless you import it again."
 msgstr ""
 
@@ -6299,7 +6299,7 @@ msgstr ""
 msgid "This wallet has no signatures to add to this bundle"
 msgstr ""
 
-#: src/walletconnect/handler.ts:67
+#: src/walletconnect/handler.ts:68
 msgid "This wallet is read-only and cannot sign, so {command} is not available"
 msgstr ""
 
@@ -6367,11 +6367,11 @@ msgstr ""
 msgid "This will claw back all of the selected coins."
 msgstr ""
 
-#: src/components/OwnedCoinsCard.tsx:542
+#: src/components/OwnedCoinsCard.tsx:545
 msgid "This will combine all of the selected coins into one."
 msgstr "Dadurch werden alle ausgewählten Coins zu einem einzigen kombiniert."
 
-#: src/components/OwnedCoinsCard.tsx:659
+#: src/components/OwnedCoinsCard.tsx:664
 msgid "This will combine small enough coins automatically, so you don't have to manually select them."
 msgstr ""
 
@@ -6435,7 +6435,7 @@ msgstr ""
 msgid "This will send the profile to the provided address."
 msgstr "Dadurch wird das Profil an die angegebene Adresse gesendet."
 
-#: src/components/OwnedCoinsCard.tsx:591
+#: src/components/OwnedCoinsCard.tsx:594
 msgid "This will split all of the selected coins."
 msgstr "Dadurch werden alle ausgewählten Coins aufgeteilt."
 
@@ -6786,7 +6786,7 @@ msgstr "Unbekannte App"
 #~ msgid "Unknown asset"
 #~ msgstr "Unbekanntes Asset"
 
-#: src/lib/utils.ts:78
+#: src/lib/utils.ts:81
 msgid "Unknown CAT"
 msgstr ""
 
@@ -6868,7 +6868,7 @@ msgstr ""
 #~ msgid "Untitled {0}"
 #~ msgstr ""
 
-#: src/lib/utils.ts:81
+#: src/lib/utils.ts:84
 msgid "Untitled {upperKind}"
 msgstr ""
 
@@ -6983,7 +6983,7 @@ msgstr ""
 msgid "Use 24 words"
 msgstr "Verwenden Sie 24 Wörter"
 
-#: src/contexts/WalletConnectContext.tsx:485
+#: src/contexts/WalletConnectContext.tsx:480
 msgid "Use default"
 msgstr ""
 

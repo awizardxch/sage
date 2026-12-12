@@ -161,6 +161,9 @@ debug = "line-tables-only"
 [patch.crates-io]
 # tao 0.34.5 with the Windows event loop runner behind an Arc (vendor/tao, see runner.rs).
 tao = { path = "vendor/tao" }
+# chia-sdk-client 0.39.0 with the Hard Fork 2 capability in the wallet handshake (vendor/chia-sdk-client,
+# see connect.rs). Upgraded full nodes close a wallet that does not advertise it.
+chia-sdk-client = { path = "vendor/chia-sdk-client" }
 tauri-runtime = { git = "https://github.com/Rigidity/tauri.git", rev = "8b205bb844bd56b4ee027905d1b068553d867ebe" }
 tauri-runtime-wry = { git = "https://github.com/Rigidity/tauri.git", rev = "8b205bb844bd56b4ee027905d1b068553d867ebe" }
 tauri-utils = { git = "https://github.com/Rigidity/tauri.git", rev = "8b205bb844bd56b4ee027905d1b068553d867ebe" }

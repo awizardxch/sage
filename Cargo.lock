@@ -1197,6 +1197,8 @@ dependencies = [
 [[package]]
 name = "chia-sdk-client"
 version = "0.39.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "75050bf4498e6644385643d7bd34f13fa95d5b1af8a3daea5d1a62d600b1003d"
 dependencies = [
  "aws-lc-rs",
  "chia-protocol",

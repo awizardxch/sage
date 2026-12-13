@@ -2,6 +2,7 @@ mod contacts;
 mod fees;
 mod keys;
 mod locking;
+mod partial_offers;
 mod recipients;
 mod rpc_server;
 mod spend_lock;
@@ -512,6 +513,7 @@ async fn test_taken_offer_declares_its_fee() -> Result<()> {
 
     let summary = app
         .take_offer(TakeOffer {
+            amount: None,
             offer,
             fee: Amount::u64(20),
             auto_submit: false,
@@ -523,6 +525,58 @@ async fn test_taken_offer_declares_its_fee() -> Result<()> {
     // Both sides' fees are declared, so nothing is left over without being declared.
     assert_eq!(summary.fee.to_u64(), Some(70));
     assert_eq!(summary.declared_fee.to_u64(), Some(70));
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn test_offer_with_a_past_expiration_is_refused() -> Result<()> {
+    let mut app = TestApp::new().await?;
+
+    let alice = app.setup_bls(1000).await?;
+
+    app.login(Login { fingerprint: alice }).await?;
+    app.wait_for_coins().await;
+
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)?
+        .as_secs();
+
+    let offer_amount = |amount: u64| OfferAmount {
+        asset_id: None,
+        hidden_puzzle_hash: None,
+        amount: Amount::u64(amount),
+    };
+
+    let request = |expires_at_second| MakeOffer {
+        confirmed_handles: Vec::new(),
+        requested_assets: vec![offer_amount(100)],
+        offered_assets: vec![offer_amount(300)],
+        fee: Amount::u64(0),
+        receive_address: None,
+        expires_at_second,
+        auto_import: true,
+        coin_ids: None,
+        pre_split_fee: None,
+        pre_split_fee_per_cost: None,
+    };
+
+    for expires_at_second in [0, now - 1, now] {
+        let refused = app
+            .sage
+            .read()
+            .await
+            .make_offer(request(Some(expires_at_second)))
+            .await;
+        assert!(
+            matches!(refused, Err(sage::Error::OfferExpirationInPast)),
+            "an offer expiring at {expires_at_second} must be refused"
+        );
+    }
+    let saved = app.sage.read().await.wallet()?.db.offers(None).await?;
+    assert!(saved.is_empty(), "a refused offer must not be saved");
+
+    app.make_offer(request(Some(now + 60 * 60))).await?;
 
     Ok(())
 }
@@ -713,6 +767,7 @@ async fn assert_only_second_offer_completed(
     app.wait_for_coins().await;
 
     app.take_offer(TakeOffer {
+        amount: None,
         offer: second.clone(),
         fee: Amount::u64(0),
         auto_submit: true,

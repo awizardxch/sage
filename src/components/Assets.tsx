@@ -26,9 +26,15 @@ export type CatPresence = Record<string, boolean>;
 export interface AssetsProps {
   assets: OfferAsset[];
   catPresence?: CatPresence;
+  /** Shows the assets without amounts, for when the amounts aren't known. */
+  unknownAmounts?: boolean;
 }
 
-export function Assets({ assets, catPresence = {} }: AssetsProps) {
+export function Assets({
+  assets,
+  catPresence = {},
+  unknownAmounts = false,
+}: AssetsProps) {
   // Unnamed CATs show a token index's suggested label, as on the token list.
   const label = useAssetLabel();
   const shown = assets.map((entry) => ({
@@ -59,19 +65,27 @@ export function Assets({ assets, catPresence = {} }: AssetsProps) {
               </Badge>
 
               <div className='font-medium'>
-                {asset.kind !== 'nft' && asset.kind !== 'option' && (
-                  <NumberFormat
-                    value={fromMojos(
-                      BigNumber(amount).plus(royalty),
-                      asset.precision,
-                    )}
-                    minimumFractionDigits={0}
-                    maximumFractionDigits={asset.precision}
-                  />
-                )}{' '}
+                {!unknownAmounts &&
+                  asset.kind !== 'nft' &&
+                  asset.kind !== 'option' && (
+                    <NumberFormat
+                      value={fromMojos(
+                        BigNumber(amount).plus(royalty),
+                        asset.precision,
+                      )}
+                      minimumFractionDigits={0}
+                      maximumFractionDigits={asset.precision}
+                    />
+                  )}{' '}
                 <span className='text-sm font-medium wrap-break-word'>
                   {asset.name ?? asset.ticker ?? t`Unknown`}
                 </span>
+                {unknownAmounts && (
+                  <span className='text-sm text-muted-foreground'>
+                    {' · '}
+                    <Trans>Unknown amount</Trans>
+                  </span>
+                )}
               </div>
 
               <MutableNftBadge kind={nft_metadata_updater_kind} />

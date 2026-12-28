@@ -45,7 +45,13 @@ concurrency:
 jobs:
   macos:
     name: macOS (universal, unsigned)
-    runs-on: macos-15
+    # Intel (x64) host on purpose. GitHub's macOS *arm64* runner pool starves
+    # free personal-account public repos (the fork is a User, not an Org): every
+    # arm64 attempt was cancelled ~15 min with "job was not acquired ... capacity
+    # constraints ... macOS arm64". The Intel pool is separate and available. The
+    # universal build cross-compiles the aarch64 slice from here (lipo'd by Tauri),
+    # so the .dmg still runs natively on Apple Silicon and Intel.
+    runs-on: macos-15-intel
     permissions:
       contents: write
     steps:
@@ -65,8 +71,8 @@ jobs:
         with:
           ref: ${{ steps.ref.outputs.value }}
 
-      - name: Add x86_64-apple-darwin target
-        run: rustup target add x86_64-apple-darwin
+      - name: Add macOS targets (both slices for the universal build)
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
 
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2

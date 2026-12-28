@@ -1,0 +1,140 @@
+name: Forge macOS Build
+
+# Builds an UNSIGNED universal (Apple Silicon + Intel) macOS .dmg for the Forge
+# fork of Sage and, when asked, attaches it to a release.
+#
+# Why a separate workflow: the fork's desktop releases are cut and uploaded by
+# hand (a Windows .exe). The inherited upstream build.yml only attaches macOS
+# bundles on `v*` tags and is not used by the fork. This workflow is the macOS
+# half of the release and leaves the Windows/Linux flow untouched.
+#
+# Signing: no Apple Developer secrets are configured, so the build is unsigned
+# (Tauri ad-hoc signs the arm64 slice so it runs at all). Gatekeeper will warn
+# on first open; the release notes carry the right-click-Open / xattr steps.
+# Developer ID signing + notarization can be layered on later.
+
+on:
+  # Primary path: run by hand after cutting a release. Pick the ref to build
+  # (default forge-build, where releases are cut) and the release tag to attach
+  # the .dmg to. Leave release_tag empty to only produce a downloadable artifact.
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch, tag or SHA to build'
+        required: true
+        default: 'forge-build'
+      release_tag:
+        description: 'Release tag to attach the .dmg to (empty = artifact only)'
+        required: false
+        default: ''
+  # Bonus path: if/when this file reaches the forge-build branch, a forge-* tag
+  # push auto-builds and attaches the mac .dmg.
+  push:
+    tags:
+      - 'forge-*'
+  # Verification path: runs on a PR that touches this file so the mac build can
+  # be proven before merge. Builds forge-build's source (the real release code).
+  pull_request:
+    paths:
+      - '.github/workflows/forge-macos.yml'
+
+concurrency:
+  group: forge-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: macOS (universal, unsigned)
+    # Intel (x64) host on purpose. GitHub's macOS *arm64* runner pool starves
+    # free personal-account public repos (the fork is a User, not an Org): every
+    # arm64 attempt was cancelled ~15 min with "job was not acquired ... capacity
+    # constraints ... macOS arm64". The Intel pool is separate and available. The
+    # universal build cross-compiles the aarch64 slice from here (lipo'd by Tauri),
+    # so the .dmg still runs natively on Apple Silicon and Intel.
+    runs-on: macos-15-intel
+    permissions:
+      contents: write
+    steps:
+      - name: Resolve ref to build
+        id: ref
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "value=${{ github.event.inputs.ref }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "value=forge-build" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=${{ github.ref }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.ref.outputs.value }}
+
+      - name: Add macOS targets (both slices for the universal build)
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: forge-macos-universal
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Cache PNPM dependencies
+        uses: actions/setup-node@v4
+        with:
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Frontend dependencies
+        run: pnpm install
+
+      - name: Bindgen CLI
+        run: cargo install bindgen-cli --locked
+
+      - name: Build universal macOS bundle (unsigned)
+        run: pnpm tauri build --target universal-apple-darwin
+        env:
+          CI: true
+
+      - name: Name the DMG with the release tag
+        id: dmg
+        run: |
+          set -euo pipefail
+          SRC=$(ls target/universal-apple-darwin/release/bundle/dmg/*.dmg | head -n1)
+          BASE=$(basename "$SRC" .dmg)          # e.g. Sage_0.14.0_universal
+          VER=$(echo "$BASE" | cut -d_ -f2)     # 0.14.0
+          TAG="${{ github.event.inputs.release_tag }}"
+          if [ -z "$TAG" ] && [ "${{ github.event_name }}" = "push" ]; then
+            TAG="${{ github.ref_name }}"
+          fi
+          if [ -n "$TAG" ]; then
+            OUT="Sage_${VER}_${TAG}_universal.dmg"
+          else
+            OUT="Sage_${VER}_universal.dmg"
+          fi
+          cp "$SRC" "$OUT"
+          echo "path=$OUT" >> "$GITHUB_OUTPUT"
+          echo "### macOS build" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "File: \`$OUT\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "SHA256:" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          shasum -a 256 "$OUT" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sage-macOS-universal-dmg
+          path: ${{ steps.dmg.outputs.path }}
+
+      - name: Attach DMG to release
+        if: ${{ (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/forge-')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.release_tag != '') }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.release_tag || github.ref_name }}
+          files: ${{ steps.dmg.outputs.path }}

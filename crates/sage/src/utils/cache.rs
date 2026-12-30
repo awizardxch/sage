@@ -1,8 +1,9 @@
 use std::{collections::hash_map::Entry, time::Duration};
 
 use chia_wallet_sdk::prelude::*;
-use sage_assets::{DexieCat, fetch_uris_with_hash};
+use sage_assets::{Data, DexieCat, fetch_uris_with_hash};
 use sage_database::{Asset, AssetKind, NftUpdaterKind, ParsedNftMetadata};
+use sage_wallet::{ClvmFetch, fetch_clvm_uris};
 use tokio::time::timeout;
 
 use crate::{ConfirmationInfo, Error, ExtractedNftData, Result, Sage, extract_nft_data};
@@ -65,6 +66,29 @@ impl Sage {
         Ok(asset)
     }
 
+    /// Fetches a file from the web, or from the blockchain if it isn't there and the NFT has a
+    /// `clvm://` URI.
+    async fn fetch_nft_file(&self, uris: &[String], hash: Bytes32) -> Option<Data> {
+        const TIMEOUT: Duration = Duration::from_secs(10);
+
+        let genesis_challenge = self.network().genesis_challenge;
+        let testnet = genesis_challenge == TESTNET11_CONSTANTS.genesis_challenge;
+
+        if let Some(data) = fetch_uris_with_hash(uris.to_vec(), hash, testnet, TIMEOUT).await {
+            return Some(data);
+        }
+
+        match timeout(
+            TIMEOUT,
+            fetch_clvm_uris(&self.peer_state, genesis_challenge, uris, hash),
+        )
+        .await
+        {
+            Ok(ClvmFetch::Found(download)) => Some(download.into_data(testnet).await),
+            Ok(ClvmFetch::NotFound | ClvmFetch::TryLater) | Err(..) => None,
+        }
+    }
+
     pub async fn cache_nft(
         &self,
         allocator: &Allocator,
@@ -91,30 +115,16 @@ impl Sage {
         }
 
         let info = if let Some(metadata) = ParsedNftMetadata::parse(allocator, nft_metadata, kind) {
-            let testnet = self.network().genesis_challenge == TESTNET11_CONSTANTS.genesis_challenge;
-
             if let Some(hash) = metadata.data_hash
                 && let Entry::Vacant(entry) = confirmation_info.nft_data.entry(hash)
-                && let Some(data) = fetch_uris_with_hash(
-                    metadata.data_uris.clone(),
-                    hash,
-                    testnet,
-                    Duration::from_secs(10),
-                )
-                .await
+                && let Some(data) = self.fetch_nft_file(&metadata.data_uris, hash).await
             {
                 entry.insert(data);
             }
 
             if let Some(hash) = metadata.metadata_hash
                 && let Entry::Vacant(entry) = confirmation_info.nft_data.entry(hash)
-                && let Some(data) = fetch_uris_with_hash(
-                    metadata.metadata_uris.clone(),
-                    hash,
-                    testnet,
-                    Duration::from_secs(10),
-                )
-                .await
+                && let Some(data) = self.fetch_nft_file(&metadata.metadata_uris, hash).await
             {
                 entry.insert(data);
             }

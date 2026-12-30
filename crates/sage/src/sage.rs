@@ -42,7 +42,7 @@ use tracing_subscriber::{
     EnvFilter, Layer, Registry, filter::filter_fn, fmt, layer::SubscriberExt,
 };
 
-use crate::{DataDirLock, Error, PendingHandleSends, Result, peers::Peers};
+use crate::{DataDirLock, Error, Result, peers::Peers};
 
 static LOGGING_SETUP: Once = Once::new();
 
@@ -60,11 +60,14 @@ pub struct Sage {
     pub test: bool,
     /// Shared between requests so that connections are reused.
     pub http_client: reqwest::Client,
-    /// The handle recipients of transactions which haven't been submitted yet.
-    pub pending_handle_sends: Arc<std::sync::Mutex<PendingHandleSends>>,
+    /// Mint requests keep downloaded files in memory until the summary is
+    /// built. Keep one batch at a time and always take this before the spend lock.
+    pub(crate) mint_lock: Mutex<()>,
     /// Where fee estimates are fetched from in place of the network's Coinset API, such as the
     /// sandbox's stand-in for it. It's used in tests too, which otherwise never fetch them.
     pub fee_estimator: Option<CoinsetClient>,
+    /// Sent the fingerprint of each wallet that is deleted.
+    pub deleted_wallets: Option<mpsc::UnboundedSender<u32>>,
     /// Whether the config and keychain can be saved. This is only the case once initialization
     /// has started, and stops if it fails, since the state in memory may then be incomplete.
     writable: bool,
@@ -85,8 +88,9 @@ impl Sage {
             unit: XCH.clone(),
             test,
             http_client: reqwest::Client::new(),
-            pending_handle_sends: Arc::default(),
+            mint_lock: Mutex::default(),
             fee_estimator: None,
+            deleted_wallets: None,
             writable: false,
             data_dir_lock: None,
         }
@@ -363,11 +367,6 @@ impl Sage {
     }
 
     pub async fn switch_wallet(&mut self) -> Result<()> {
-        self.pending_handle_sends
-            .lock()
-            .expect("pending handle sends lock poisoned")
-            .clear();
-
         let Some(fingerprint) = self.config.global.fingerprint else {
             self.wallet = None;
             self.switch_network().await?;
@@ -929,6 +928,7 @@ pub(crate) async fn watch_p2_puzzles(
 #[cfg(test)]
 mod tests {
     use sage_api::{DeleteDatabase, DeleteWallet};
+    use sage_config::RpcAccess;
     use tempfile::TempDir;
 
     use super::*;
@@ -948,6 +948,32 @@ mod tests {
             .iter()
             .map(|wallet| wallet.fingerprint)
             .collect()
+    }
+
+    #[test]
+    fn a_failed_save_keeps_the_rpc_access_on_disk() -> Result<()> {
+        let dir = TempDir::new()?;
+        let mut sage = load(dir.path())?;
+        sage.set_rpc_access(RpcAccess::ReadOnly)?;
+
+        // Another file that can't be written doesn't matter.
+        fs::remove_file(dir.path().join("networks.toml"))?;
+        fs::create_dir(dir.path().join("networks.toml"))?;
+        sage.set_rpc_access(RpcAccess::PrepareOnly)?;
+        fs::remove_dir(dir.path().join("networks.toml"))?;
+        assert_eq!(load(dir.path())?.config.rpc.access, RpcAccess::PrepareOnly);
+
+        // The setting on disk is the one still in force.
+        let config = dir.path().join("config.toml");
+        let saved = fs::read_to_string(&config)?;
+        fs::remove_file(&config)?;
+        fs::create_dir(&config)?;
+        assert!(sage.set_rpc_access(RpcAccess::Full).is_err());
+        assert_eq!(sage.config.rpc.access, RpcAccess::PrepareOnly);
+        fs::remove_dir(&config)?;
+        fs::write(&config, saved)?;
+        assert_eq!(load(dir.path())?.config.rpc.access, RpcAccess::PrepareOnly);
+        Ok(())
     }
 
     #[test]

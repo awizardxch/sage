@@ -401,7 +401,7 @@ msgstr "对所选 NFT 的操作"
 #: src/components/OfferStatusBadge.tsx:16
 #: src/components/OptionCard.tsx:225
 #: src/components/OptionColumns.tsx:164
-#: src/contexts/WalletConnectContext.tsx:1429
+#: src/contexts/WalletConnectContext.tsx:1428
 #: src/pages/Option.tsx:128
 msgid "Active"
 msgstr "有效"
@@ -701,6 +701,10 @@ msgstr "数量未知的 {name}"
 msgid "Analyze Duration"
 msgstr "分析耗时"
 
+#: src/pages/settings/AppearanceSettings.tsx:31
+msgid "Animated Backgrounds"
+msgstr ""
+
 #: src/components/StartupError.tsx:48
 msgid "Another instance of Sage is already using this wallet data. Close this one and use the other instance instead."
 msgstr "另一个 Sage 实例正在使用此钱包的数据。请关闭当前实例并使用另一个实例。"
@@ -709,7 +713,7 @@ msgstr "另一个 Sage 实例正在使用此钱包的数据。请关闭当前实
 msgid "Any side"
 msgstr "任意一方"
 
-#: src/contexts/WalletConnectContext.tsx:1411
+#: src/contexts/WalletConnectContext.tsx:1410
 msgid "Anyone with a signed offer can take it, and the site could pass it on. Only approve if you trust this site with offers you meant for someone else."
 msgstr "任何拿到已签名报价的人都能接受它，网站也可能将其转发。只有在你信任该网站、愿意把原本给别人的报价交给它时，才可批准。"
 
@@ -734,11 +738,11 @@ msgid "Apply"
 msgstr "应用"
 
 #: src/components/AgentApprovalDialog.tsx:338
-#: src/contexts/WalletConnectContext.tsx:1928
+#: src/contexts/WalletConnectContext.tsx:1908
 msgid "Approve"
 msgstr "批准"
 
-#: src/contexts/WalletConnectContext.tsx:1917
+#: src/contexts/WalletConnectContext.tsx:1897
 msgid "Approving"
 msgstr "正在批准"
 
@@ -746,7 +750,7 @@ msgstr "正在批准"
 msgid "Apps"
 msgstr "应用"
 
-#: src/components/ThemeCard.tsx:205
+#: src/components/ThemeCard.tsx:211
 msgid "Are you sure you want to delete the theme \"{themeName}\"?"
 msgstr "确定要删除主题“{themeName}”吗？"
 
@@ -1024,7 +1028,7 @@ msgstr "可申请更多权限"
 #: src/components/OwnedCoinsCard.tsx:576
 #: src/components/OwnedCoinsCard.tsx:646
 #: src/components/OwnedCoinsCard.tsx:729
-#: src/components/ThemeCard.tsx:216
+#: src/components/ThemeCard.tsx:222
 #: src/components/TokenCard.tsx:299
 #: src/components/TransferDialog.tsx:154
 #: src/components/WalletCard.tsx:497
@@ -1081,7 +1085,7 @@ msgstr "取消所选报价？"
 
 #: src/components/OfferOptions.tsx:71
 #: src/components/OfferStatusBadge.tsx:23
-#: src/contexts/WalletConnectContext.tsx:1431
+#: src/contexts/WalletConnectContext.tsx:1430
 msgid "Cancelled"
 msgstr "已取消"
 
@@ -1185,7 +1189,7 @@ msgstr "选择此智能体可使用的钱包。"
 msgid "Choose your preferred language"
 msgstr "选择首选语言"
 
-#: src/pages/settings/AppearanceSettings.tsx:15
+#: src/pages/settings/AppearanceSettings.tsx:20
 msgid "Choose your preferred theme"
 msgstr "选择偏好的主题"
 
@@ -1294,7 +1298,7 @@ msgstr "客户端可读取你的钱包，但不能进行交易、切换钱包或
 
 #: src/components/dialogs/SubmitToSplashDialog.tsx:535
 #: src/components/dialogs/SubmitToSplashDialog.tsx:561
-#: src/components/ui/dialog.tsx:15
+#: src/components/ui/dialog.tsx:16
 #: src/components/ui/sheet.tsx:78
 #: src/pages/settings/WalletSettings.tsx:765
 msgid "Close"
@@ -1425,7 +1429,7 @@ msgstr "可释放空间"
 
 #: src/components/OfferOptions.tsx:70
 #: src/components/OfferStatusBadge.tsx:21
-#: src/contexts/WalletConnectContext.tsx:1430
+#: src/contexts/WalletConnectContext.tsx:1429
 msgid "Completed"
 msgstr "已完成"
 
@@ -1466,7 +1470,7 @@ msgstr "确认交易"
 msgid "Confirmed"
 msgstr "已确认"
 
-#: src/contexts/WalletConnectContext.tsx:1747
+#: src/contexts/WalletConnectContext.tsx:1746
 #: src/pages/PeerList.tsx:518
 #: src/pages/settings/ConnectionSettings.tsx:111
 msgid "Connect"
@@ -1476,7 +1480,7 @@ msgstr "连接"
 msgid "Connect {agentName}"
 msgstr "连接 {agentName}"
 
-#: src/contexts/WalletConnectContext.tsx:1653
+#: src/contexts/WalletConnectContext.tsx:1652
 msgid "Connect to a site"
 msgstr "连接网站"
 
@@ -1876,7 +1880,7 @@ msgstr "默认设置"
 #: src/components/dialogs/DeleteOfferDialog.tsx:61
 #: src/components/OfferRowCard.tsx:117
 #: src/components/OffersMultiSelectActions.tsx:155
-#: src/components/ThemeCard.tsx:223
+#: src/components/ThemeCard.tsx:229
 #: src/pages/settings/SecuritySettings.tsx:203
 #: src/pages/settings/SecuritySettings.tsx:258
 msgid "Delete"
@@ -1922,14 +1926,14 @@ msgstr "删除报价记录？"
 msgid "Delete saved offer files"
 msgstr "删除已保存的报价文件"
 
-#: src/components/ThemeCard.tsx:202
+#: src/components/ThemeCard.tsx:208
 msgid "Delete Theme"
 msgstr "删除主题"
 
-#: src/components/ThemeCard.tsx:105
-#: src/components/ThemeCard.tsx:106
-#: src/components/ThemeCard.tsx:164
-#: src/components/ThemeCard.tsx:165
+#: src/components/ThemeCard.tsx:111
+#: src/components/ThemeCard.tsx:112
+#: src/components/ThemeCard.tsx:170
+#: src/components/ThemeCard.tsx:171
 msgid "Delete theme {themeName}"
 msgstr "删除主题 {themeName}"
 
@@ -1944,7 +1948,7 @@ msgstr "删除钱包"
 msgid "Deleted {name}"
 msgstr "已删除 {name}"
 
-#: src/components/ThemeCard.tsx:223
+#: src/components/ThemeCard.tsx:229
 msgid "Deleting..."
 msgstr "正在删除…"
 
@@ -2061,7 +2065,7 @@ msgstr "经济"
 
 #: src/components/contacts/ContactsView.tsx:536
 #: src/components/TokenCard.tsx:180
-#: src/contexts/WalletConnectContext.tsx:699
+#: src/contexts/WalletConnectContext.tsx:698
 #: src/pages/settings/AgentSettings.tsx:335
 msgid "Edit"
 msgstr "编辑"
@@ -2277,7 +2281,7 @@ msgstr "加载主题时出错：{error}"
 msgid "Every handle resolved on this network, in any of your wallets, as it was last verified. Handles are verified again whenever you send to them."
 msgstr "此网络上你的所有钱包解析过的别名，显示上次验证时的信息。每次向别名转账时都会重新验证。"
 
-#: src/contexts/WalletConnectContext.tsx:1226
+#: src/contexts/WalletConnectContext.tsx:1225
 msgid "Exact coins skip the split. Otherwise, you pay this fee even if nobody takes the offer. The offer stays pending until the split confirms."
 msgstr ""
 
@@ -2332,7 +2336,7 @@ msgstr "到期时间必须晚于当前时间"
 #: src/components/OfferStatusBadge.tsx:25
 #: src/components/OptionCard.tsx:214
 #: src/components/OptionColumns.tsx:122
-#: src/contexts/WalletConnectContext.tsx:1432
+#: src/contexts/WalletConnectContext.tsx:1431
 #: src/pages/Option.tsx:130
 msgid "Expired"
 msgstr "已过期"
@@ -2445,7 +2449,7 @@ msgstr "精选主题"
 
 #: src/components/AdvancedTransactionSummary.tsx:115
 #: src/components/ConfirmationDialog.tsx:485
-#: src/contexts/WalletConnectContext.tsx:642
+#: src/contexts/WalletConnectContext.tsx:641
 msgid "Fee"
 msgstr "手续费"
 
@@ -3067,7 +3071,7 @@ msgstr "链接"
 msgid "Link copied to clipboard"
 msgstr "链接已复制到剪贴板"
 
-#: src/pages/settings/AppearanceSettings.tsx:27
+#: src/pages/settings/AppearanceSettings.tsx:47
 msgid "Lists"
 msgstr "列表"
 
@@ -3089,8 +3093,8 @@ msgstr "正在加载合集…"
 msgid "Loading NFT details..."
 msgstr "正在加载 NFT 详情…"
 
-#: src/contexts/WalletConnectContext.tsx:979
-#: src/contexts/WalletConnectContext.tsx:1137
+#: src/contexts/WalletConnectContext.tsx:978
+#: src/contexts/WalletConnectContext.tsx:1136
 msgid "Loading offer details..."
 msgstr "正在加载报价详情…"
 
@@ -3357,7 +3361,7 @@ msgstr "超出可用余额"
 msgid "More than your spendable balance after the network fee"
 msgstr "超出扣除网络手续费后的可用余额"
 
-#: src/pages/settings/AppearanceSettings.tsx:21
+#: src/pages/settings/AppearanceSettings.tsx:26
 msgid "More Themes..."
 msgstr "更多主题…"
 
@@ -3389,7 +3393,7 @@ msgstr "我的钱包"
 #: src/components/OptionColumns.tsx:37
 #: src/components/TokenCard.tsx:254
 #: src/components/TokenColumns.tsx:59
-#: src/contexts/WalletConnectContext.tsx:1491
+#: src/contexts/WalletConnectContext.tsx:1490
 #: src/pages/CreateProfile.tsx:68
 #: src/pages/DidList.tsx:357
 #: src/pages/IssueToken.tsx:121
@@ -3423,7 +3427,7 @@ msgstr "名称、表情符号、网络、找零地址和删除钱包"
 msgid "Navigate to: {contentText}"
 msgstr "前往：{contentText}"
 
-#: src/components/MobileNavSheet.tsx:42
+#: src/components/MobileNavSheet.tsx:44
 msgid "Navigation menu"
 msgstr "导航菜单"
 
@@ -3737,8 +3741,8 @@ msgid "No wallets found."
 msgstr "未找到钱包。"
 
 #: src/components/AssignNftDialog.tsx:99
-#: src/contexts/WalletConnectContext.tsx:1707
-#: src/contexts/WalletConnectContext.tsx:1736
+#: src/contexts/WalletConnectContext.tsx:1706
+#: src/contexts/WalletConnectContext.tsx:1735
 msgid "None"
 msgstr "无"
 
@@ -3751,7 +3755,7 @@ msgid "None of the selected offers can be submitted to Splash. Only active offer
 msgstr ""
 
 #: src/components/OfferOptions.tsx:84
-#: src/contexts/WalletConnectContext.tsx:1434
+#: src/contexts/WalletConnectContext.tsx:1433
 msgid "Normal"
 msgstr "普通"
 
@@ -3814,7 +3818,7 @@ msgid "Not verified yet"
 msgstr "尚未验证"
 
 #: src/components/contacts/ContactDialog.tsx:227
-#: src/contexts/WalletConnectContext.tsx:1511
+#: src/contexts/WalletConnectContext.tsx:1510
 #: src/pages/Transactions.tsx:179
 msgid "Note"
 msgstr "备注"
@@ -3839,6 +3843,10 @@ msgstr "要保持连接的节点数"
 msgid "Off"
 msgstr "关闭"
 
+#: src/pages/settings/AppearanceSettings.tsx:34
+msgid "Off because your system is set to reduce motion"
+msgstr ""
+
 #: src/components/dialogs/SubmitToSplashDialog.tsx:348
 #: src/components/OfferCard.tsx:82
 msgid "Offer"
@@ -3861,7 +3869,7 @@ msgstr "报价已创建"
 msgid "Offer Details"
 msgstr "报价详情"
 
-#: src/contexts/WalletConnectContext.tsx:1900
+#: src/contexts/WalletConnectContext.tsx:1880
 msgid "Offer fee"
 msgstr ""
 
@@ -3896,7 +3904,7 @@ msgid "Offered in exchange:"
 msgstr "对方提供的资产："
 
 #: src/components/confirmations/CancelOfferConfirmation.tsx:106
-#: src/contexts/WalletConnectContext.tsx:1077
+#: src/contexts/WalletConnectContext.tsx:1076
 msgid "Offering"
 msgstr "提供"
 
@@ -3939,7 +3947,7 @@ msgstr "一份报价"
 msgid "One offer per NFT"
 msgstr "每个 NFT 一份报价"
 
-#: src/contexts/WalletConnectContext.tsx:1656
+#: src/contexts/WalletConnectContext.tsx:1655
 msgid "Only connect if you trust this site and opened the connection yourself."
 msgstr "仅当你信任此网站且亲自发起了连接时才可连接。"
 
@@ -3952,7 +3960,7 @@ msgstr "仅显示你查询过或此钱包拥有的别名。别名可能易主，
 msgid "Only issue a revocable CAT if you understand the risks. Sage cannot revoke it; revocation currently requires external tools."
 msgstr "只有了解风险后才可发行可撤销的 CAT。Sage 无法撤销该代币，目前需要使用外部工具进行撤销。"
 
-#: src/contexts/WalletConnectContext.tsx:1447
+#: src/contexts/WalletConnectContext.tsx:1446
 msgid "Only offers that are:"
 msgstr "仅限符合以下条件的报价："
 
@@ -4171,7 +4179,7 @@ msgstr ""
 
 #: src/components/OfferOptions.tsx:85
 #: src/components/PartialOfferProgress.tsx:22
-#: src/contexts/WalletConnectContext.tsx:1434
+#: src/contexts/WalletConnectContext.tsx:1433
 msgid "Partial"
 msgstr "可部分成交"
 
@@ -4239,7 +4247,7 @@ msgstr "节点"
 #: src/components/CoinList.tsx:314
 #: src/components/OptionColumns.tsx:160
 #: src/components/TransactionColumns.tsx:60
-#: src/contexts/WalletConnectContext.tsx:1428
+#: src/contexts/WalletConnectContext.tsx:1427
 #: src/pages/Option.tsx:126
 msgid "Pending"
 msgstr "处理中"
@@ -4274,6 +4282,10 @@ msgstr "选择到期日期和时间"
 #: src/components/dialogs/NfcScanDialog.tsx:22
 msgid "Place the NFC tag near your device to scan it."
 msgstr "请将 NFC 标签靠近设备进行扫描。"
+
+#: src/pages/settings/AppearanceSettings.tsx:35
+msgid "Play a theme's background animation while you are using Sage"
+msgstr ""
 
 #: src/components/dialogs/MakeOfferConfirmationDialog.tsx:509
 msgid "Please review the details of your offer(s) before proceeding."
@@ -4321,7 +4333,7 @@ msgstr "端口号必须介于 {MIN_AGENT_PORT} 和 {MAX_AGENT_PORT} 之间。"
 msgid "Port:"
 msgstr "端口:"
 
-#: src/pages/QrScanner.tsx:116
+#: src/pages/QrScanner.tsx:106
 msgid "Position the QR code within the frame"
 msgstr "将二维码置于框内"
 
@@ -4508,7 +4520,7 @@ msgstr "收到"
 msgid "Receiving"
 msgstr "接收"
 
-#: src/contexts/WalletConnectContext.tsx:1499
+#: src/contexts/WalletConnectContext.tsx:1498
 msgid "Recipient"
 msgstr "收款人"
 
@@ -4555,7 +4567,7 @@ msgid "Refreshing token info..."
 msgstr "正在刷新代币信息…"
 
 #: src/components/AgentApprovalDialog.tsx:332
-#: src/contexts/WalletConnectContext.tsx:1744
+#: src/contexts/WalletConnectContext.tsx:1743
 msgid "Reject"
 msgstr "拒绝"
 
@@ -4620,7 +4632,7 @@ msgid "Requested"
 msgstr "请求"
 
 #: src/components/confirmations/CancelOfferConfirmation.tsx:119
-#: src/contexts/WalletConnectContext.tsx:1083
+#: src/contexts/WalletConnectContext.tsx:1082
 msgid "Requesting"
 msgstr "请求"
 
@@ -4636,7 +4648,7 @@ msgstr ""
 msgid "Requesting…"
 msgstr ""
 
-#: src/contexts/WalletConnectContext.tsx:1719
+#: src/contexts/WalletConnectContext.tsx:1718
 msgid "Requests it may make"
 msgstr "可能发出的请求"
 
@@ -4645,17 +4657,17 @@ msgid "Require biometrics for sensitive actions"
 msgstr "敏感操作需进行生物识别验证"
 
 #: src/components/PartialOfferDetails.tsx:100
-#: src/contexts/WalletConnectContext.tsx:1103
+#: src/contexts/WalletConnectContext.tsx:1102
 msgid "Required Fee Per Fill"
 msgstr "每次成交所需手续费"
 
-#: src/contexts/WalletConnectContext.tsx:739
-#: src/pages/settings/AppearanceSettings.tsx:40
+#: src/contexts/WalletConnectContext.tsx:738
+#: src/pages/settings/AppearanceSettings.tsx:60
 #: src/pages/settings/NetworkSettings.tsx:328
 msgid "Reset"
 msgstr "重置"
 
-#: src/pages/settings/AppearanceSettings.tsx:30
+#: src/pages/settings/AppearanceSettings.tsx:50
 msgid "Reset sorting, filters, page sizes, card sizes and view modes to their defaults"
 msgstr "将排序、筛选条件、页面大小、卡片大小和视图模式恢复为默认值"
 
@@ -4833,7 +4845,7 @@ msgstr ""
 msgid "Sage could not start"
 msgstr "Sage 无法启动"
 
-#: src/contexts/WalletConnectContext.tsx:970
+#: src/contexts/WalletConnectContext.tsx:969
 msgid "Sage could not verify this offer. Reject the request and ask the site for a new offer."
 msgstr ""
 
@@ -4914,7 +4926,7 @@ msgstr "从图片扫描报价二维码"
 msgid "Scan an offer QR code with the camera"
 msgstr "使用相机扫描报价二维码"
 
-#: src/pages/QrScanner.tsx:105
+#: src/pages/QrScanner.tsx:95
 msgid "Scan QR Code"
 msgstr "扫描二维码"
 
@@ -5335,7 +5347,7 @@ msgstr "已按 UTF-8 文本签名"
 msgid "Signing"
 msgstr "正在签名"
 
-#: src/contexts/WalletConnectContext.tsx:1680
+#: src/contexts/WalletConnectContext.tsx:1679
 msgid "Site"
 msgstr "网站"
 
@@ -5349,7 +5361,7 @@ msgid "Smallest fill"
 msgstr "最小成交量"
 
 #: src/components/PartialOfferDetails.tsx:84
-#: src/contexts/WalletConnectContext.tsx:1090
+#: src/contexts/WalletConnectContext.tsx:1089
 msgid "Smallest Fill"
 msgstr "最小成交量"
 
@@ -5373,7 +5385,7 @@ msgstr ""
 msgid "Some offers weren't submitted"
 msgstr ""
 
-#: src/contexts/WalletConnectContext.tsx:1722
+#: src/contexts/WalletConnectContext.tsx:1721
 msgid "Some, such as reading your addresses, balances, coins and NFTs, are answered without asking you. Signing, sending and offers always ask."
 msgstr "读取你的地址、余额、币和 NFT 等部分请求会在不询问你的情况下得到响应。签名、发送和报价操作始终会征求你的同意。"
 
@@ -5515,7 +5527,7 @@ msgstr "拆分详情"
 msgid "Split fee"
 msgstr "拆分手续费"
 
-#: src/contexts/WalletConnectContext.tsx:1219
+#: src/contexts/WalletConnectContext.tsx:1218
 msgid "Split fee, if needed"
 msgstr ""
 
@@ -5642,7 +5654,7 @@ msgstr "正在提交"
 msgid "Submitting..."
 msgstr ""
 
-#: src/contexts/WalletConnectContext.tsx:685
+#: src/contexts/WalletConnectContext.tsx:684
 msgid "suggested by dApp"
 msgstr "由 dApp 建议"
 
@@ -5903,7 +5915,7 @@ msgstr ""
 msgid "The offer stays open until it's taken or you cancel it."
 msgstr "报价将一直有效，直到有人接受或你将其取消。"
 
-#: src/contexts/WalletConnectContext.tsx:1056
+#: src/contexts/WalletConnectContext.tsx:1055
 msgid "The offered amount is locked on chain as soon as you approve this. Anyone with the offer can then take a part of it at the same price, until nothing is left or you cancel it."
 msgstr "你一批准，报价提供的金额就会锁定在链上。此后任何拿到报价的人都能以相同价格部分成交，直至全部成交或你取消报价。"
 
@@ -5939,11 +5951,11 @@ msgstr "RPC 服务器监听的端口。更改将在下次启动服务器时生�
 msgid "The reason is shown below."
 msgstr ""
 
-#: src/contexts/WalletConnectContext.tsx:253
+#: src/contexts/WalletConnectContext.tsx:252
 msgid "The request was completed, but the site could not be told, for example because it disconnected."
 msgstr "请求已完成，但未能通知网站，可能是因为连接已断开。"
 
-#: src/contexts/WalletConnectContext.tsx:1064
+#: src/contexts/WalletConnectContext.tsx:1063
 msgid "The requested asset is revocable, so its issuer can take it back at any time."
 msgstr "请求的资产可撤销，发行方随时可以收回。"
 
@@ -5951,35 +5963,35 @@ msgstr "请求的资产可撤销，发行方随时可以收回。"
 msgid "The RPC server is also running. Its certificate on disk bypasses agent permissions and approvals, and gives whatever access is chosen under RPC Server. With full access, an agent that can read your files can send without asking you."
 msgstr "RPC 服务器也在运行。其保存在磁盘上的证书可绕过智能体权限和审批，授予“RPC 服务器”下所选的访问权限。如果选择完全访问，能读取你文件的智能体就能未经你同意发送资金。"
 
-#: src/contexts/WalletConnectContext.tsx:1710
+#: src/contexts/WalletConnectContext.tsx:1709
 msgid "The site can only use this wallet. If you switch wallets or networks, it can't reach the other one."
 msgstr "网站只能使用此钱包。如果你切换钱包或网络，它无法访问切换后的钱包或网络。"
 
-#: src/contexts/WalletConnectContext.tsx:1481
+#: src/contexts/WalletConnectContext.tsx:1480
 msgid "The site chose this name. Only save it if you know this recipient belongs to who the name says, since the contact will be offered when you pick a recipient."
 msgstr "此名称由网站指定。该联系人会出现在收款人候选列表中，请仅在确认收款人确实是该名称所指的人时才保存。"
 
-#: src/contexts/WalletConnectContext.tsx:502
+#: src/contexts/WalletConnectContext.tsx:501
 msgid "The site connected to another wallet or network, so its request was refused."
 msgstr "网站连接的是其他钱包或网络，因此其请求已被拒绝。"
 
-#: src/contexts/WalletConnectContext.tsx:1467
+#: src/contexts/WalletConnectContext.tsx:1466
 msgid "The site wants the signed offer with this ID:"
 msgstr "网站请求获取以下 ID 对应的已签名报价："
 
-#: src/contexts/WalletConnectContext.tsx:1440
+#: src/contexts/WalletConnectContext.tsx:1439
 msgid "The site wants the signed offers of up to {limit} of your offers, starting from offer {first}."
 msgstr "网站请求从第 {first} 份报价开始，获取你最多 {limit} 份已签名的报价。"
 
-#: src/contexts/WalletConnectContext.tsx:1387
+#: src/contexts/WalletConnectContext.tsx:1386
 msgid "The site wants to read the contacts in your address book matching <0>{search}</0>, including their names, notes, addresses and handles. Your address book is shared by all of your wallets on this network."
 msgstr "网站想读取通讯录中与 <0>{search}</0> 匹配的联系人，包括姓名、备注、地址和别名。你在此网络上的所有钱包共用同一通讯录。"
 
-#: src/contexts/WalletConnectContext.tsx:1394
+#: src/contexts/WalletConnectContext.tsx:1393
 msgid "The site wants to read the contacts in your address book, including their names, notes, addresses and handles. Your address book is shared by all of your wallets on this network."
 msgstr "网站想读取通讯录中的联系人，包括姓名、备注、地址和别名。你在此网络上的所有钱包共用同一通讯录。"
 
-#: src/contexts/WalletConnectContext.tsx:1670
+#: src/contexts/WalletConnectContext.tsx:1669
 msgid "The site's address doesn't match the domain it claims to be. It was opened from <0>{origin}</0>."
 msgstr "网站地址与其声称的域名不符。该网站是从 <0>{origin}</0> 打开的。"
 
@@ -6004,7 +6016,7 @@ msgid "The wallet is still syncing. Balances may not be accurate until it comple
 msgstr "钱包仍在同步。在同步完成前，余额可能不准确。"
 
 #: src/components/NftCard.tsx:395
-#: src/pages/settings/AppearanceSettings.tsx:14
+#: src/pages/settings/AppearanceSettings.tsx:19
 msgid "Theme"
 msgstr "主题"
 
@@ -6012,7 +6024,7 @@ msgstr "主题"
 msgid "Theme and list views"
 msgstr "主题和列表视图"
 
-#: src/components/ThemeCard.tsx:55
+#: src/components/ThemeCard.tsx:56
 msgid "Theme deleted successfully"
 msgstr "主题已成功删除"
 
@@ -6020,7 +6032,7 @@ msgstr "主题已成功删除"
 msgid "Theme Saved"
 msgstr "主题已保存"
 
-#: src/components/ThemeCard.tsx:155
+#: src/components/ThemeCard.tsx:161
 msgid "Theme selected"
 msgstr "已选择主题"
 
@@ -6274,7 +6286,7 @@ msgstr "在链上发现了此报价。只有导入报价字符串或首次成交
 msgid "This offer's terms aren't known."
 msgstr "此报价的条件未知。"
 
-#: src/contexts/WalletConnectContext.tsx:1253
+#: src/contexts/WalletConnectContext.tsx:1252
 msgid "This only deletes the offer from your wallet. It stays valid, so anyone who already has it can still take it, and you will not be able to cancel it on-chain unless you import it again."
 msgstr "此操作仅从钱包中删除报价。报价仍然有效，任何已拿到报价的人仍可接受。除非重新导入，否则你将无法在链上取消报价。"
 
@@ -6338,7 +6350,7 @@ msgstr "这将从此网络上你所有钱包的通讯录中移除此联系人。
 msgid "This removes the contact from your address book, for all of your wallets on this network. Sage keeps what it verified about the handle, so any change since you last sent to it is still flagged."
 msgstr "这将从此网络上你所有钱包的通讯录中移除此联系人。Sage 会保留已验证的别名信息，仍会提示自上次向该别名转账以来的任何变更。"
 
-#: src/contexts/WalletConnectContext.tsx:1129
+#: src/contexts/WalletConnectContext.tsx:1128
 msgid "This saves the offer in your wallet. Nothing is signed or spent."
 msgstr "这会将报价保存到你的钱包。不会签名或花费任何资金。"
 
@@ -6346,11 +6358,11 @@ msgstr "这会将报价保存到你的钱包。不会签名或花费任何资金
 msgid "This spend bundle has no signature. It will be rejected unless none of its coin spends require one."
 msgstr "此花费包未签名。只要其中任一笔币花费需要签名，整个包就会被拒绝。"
 
-#: src/contexts/WalletConnectContext.tsx:884
+#: src/contexts/WalletConnectContext.tsx:883
 msgid "This takes a part of the partial offer: you pay {paysText} and receive {receivesText}."
 msgstr "你将接受这份可部分成交报价中的一部分，支付 {paysText}，收到 {receivesText}。"
 
-#: src/contexts/WalletConnectContext.tsx:879
+#: src/contexts/WalletConnectContext.tsx:878
 msgid "This takes everything that's left of the partial offer: you pay {paysText} and receive {receivesText}."
 msgstr "你将接受这份可部分成交报价的全部剩余数量，支付 {paysText}，收到 {receivesText}。"
 
@@ -6512,7 +6524,7 @@ msgstr "收款人："
 msgid "Toggle multi-select"
 msgstr "切换多重选择"
 
-#: src/components/MobileNavSheet.tsx:27
+#: src/components/MobileNavSheet.tsx:29
 msgid "Toggle navigation menu"
 msgstr "切换导航菜单"
 
@@ -6850,7 +6862,7 @@ msgstr "未命名期权"
 msgid "Unnamed Option"
 msgstr "未命名期权"
 
-#: src/contexts/WalletConnectContext.tsx:1683
+#: src/contexts/WalletConnectContext.tsx:1682
 msgid "Unnamed site"
 msgstr "未命名网站"
 
@@ -6940,7 +6952,7 @@ msgstr ""
 msgid "Use 24 words"
 msgstr "使用 24 个单词"
 
-#: src/contexts/WalletConnectContext.tsx:708
+#: src/contexts/WalletConnectContext.tsx:707
 msgid "Use default"
 msgstr "使用默认值"
 
@@ -7107,11 +7119,11 @@ msgstr "视图选项"
 msgid "View Peers"
 msgstr "查看节点"
 
-#: src/pages/settings/AppearanceSettings.tsx:29
+#: src/pages/settings/AppearanceSettings.tsx:49
 msgid "View Preferences"
 msgstr "视图偏好设置"
 
-#: src/pages/settings/AppearanceSettings.tsx:37
+#: src/pages/settings/AppearanceSettings.tsx:57
 msgid "View preferences reset"
 msgstr "已重置视图偏好设置"
 
@@ -7138,7 +7150,7 @@ msgstr "已在检查点写入的 WAL 页数"
 #: src/components/WalletSwitcher.tsx:261
 #: src/components/WalletSwitcher.tsx:336
 #: src/components/WalletSwitcher.tsx:371
-#: src/contexts/WalletConnectContext.tsx:1704
+#: src/contexts/WalletConnectContext.tsx:1703
 #: src/pages/Login.tsx:241
 #: src/pages/Settings.tsx:110
 #: src/pages/Settings.tsx:159
@@ -7199,11 +7211,11 @@ msgstr "{name} 的钱包选项"
 msgid "WalletConnect"
 msgstr "WalletConnect"
 
-#: src/contexts/WalletConnectContext.tsx:1694
+#: src/contexts/WalletConnectContext.tsx:1693
 msgid "WalletConnect couldn't verify this address, so the site may not be what it says."
 msgstr "WalletConnect 无法验证此地址，该网站可能冒充其他网站。"
 
-#: src/contexts/WalletConnectContext.tsx:1666
+#: src/contexts/WalletConnectContext.tsx:1665
 msgid "WalletConnect reports this site as a scam."
 msgstr "WalletConnect 将此网站标记为诈骗网站。"
 
@@ -7211,7 +7223,7 @@ msgstr "WalletConnect 将此网站标记为诈骗网站。"
 msgid "WalletConnect URI"
 msgstr "WalletConnect URI"
 
-#: src/contexts/WalletConnectContext.tsx:1690
+#: src/contexts/WalletConnectContext.tsx:1689
 msgid "WalletConnect verified this address."
 msgstr "WalletConnect 已验证此地址。"
 
